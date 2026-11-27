@@ -120,3 +120,33 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---------- data center explorer ---------- */
+.dc-stage {
+  background:
+    radial-gradient(ellipse 70% 60% at 42% 40%, #ebe8e2 0%, #d6d2ca 55%, #bdb8ae 100%);
+}
+.dc-label {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: #292524;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  transform: translateY(-6px);
+}
+.dc-label-active {
+  background: #1c1917;
+  color: #fafaf9;
+}
+.dc-panel {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d3d1 transparent;
+}
+.dc-range {
+  accent-color: #1c1917;
+}

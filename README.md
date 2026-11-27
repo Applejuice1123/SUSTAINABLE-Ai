@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sustainable AI: Inside an AI Data Center
 
-## Getting Started
+An interactive, isometric 3D model of an AI data center that shows where AI's environmental footprint comes from.
 
-First, run the development server:
+Pick a topic (or click any part of the building) and the camera zooms to that part of the facility, highlights it, animates what flows through it, and explains its impact with sourced figures:
+
+| Topic | What's highlighted | What you learn |
+| --- | --- | --- |
+| **Energy** | GPU racks: training cluster vs. inference cluster | Training vs. inference energy, per-prompt Wh, GPU and rack power, a "tiny × billions" calculator |
+| **Water** | Cooling towers, chillers, water storage, chilled-water loop | Litres evaporated, per-prompt water, on-site vs. off-site water |
+| **Cooling** | CRAH air handlers, hot-aisle containment | PUE, heat, why AI racks are moving to liquid cooling |
+| **Power** | Substation, switchgear, UPS and batteries, busways | Grid-to-GPU losses, global demand, a PUE / facility-size calculator |
+| **Carbon** | Grid connection, diesel generators, on-site solar | Grid carbon intensity, location- vs. market-based accounting |
+| **E-waste** | Loading dock with retired hardware | Server lifetimes, e-waste volumes, embodied carbon |
+
+The original stats dashboard is still available at `/dashboard`, alongside `/calculator` and `/quickstart`.
+
+## Tech
+
+- Next.js 15 (App Router) + Tailwind CSS 4
+- three.js via `@react-three/fiber` and `@react-three/drei` (orthographic camera, `CameraControls`)
+- Everything in the scene is built from primitives in code. There are no model files.
+
+Key files:
+
+- `src/components/datacenter/Model.tsx`: the building and every piece of equipment
+- `src/components/datacenter/Zone.tsx`: click and hover handling, highlight and dimming, labels
+- `src/components/datacenter/store.ts`: topics, camera focus points, zone-to-topic mapping
+- `src/components/datacenter/content.ts`: panel text, stats and sources
+- `src/components/datacenter/Explorer.tsx` / `Panel.tsx`: the UI around the canvas
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Figures are published estimates (IEA, Patterson et al., Li et al., Google, Meta, LBNL, Uptime Institute, Global E-waste Monitor). They vary by facility, model and year; see the sources listed in each panel.
