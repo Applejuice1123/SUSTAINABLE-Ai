@@ -72,7 +72,7 @@ export default function CalculatorPage() {
             <textarea
               value={sentence}
               onChange={(e) => setSentence(e.target.value)}
-              placeholder="Explain how data centers are cooled"
+              placeholder="Enter your example sentence"
               rows={5}
               className="dc-focus w-full resize-y rounded-[10px] border border-[var(--line-strong)] bg-[var(--card)] px-4 py-3 text-[15px] leading-[22px] text-[var(--ink-1)] placeholder:text-[var(--ink-3)] transition-colors duration-150 focus:border-[var(--ink-3)] focus:outline-none"
             />
