@@ -3,7 +3,7 @@ import { Html } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
-import { ActiveCtx, SceneCtx, type V3, type ZoneId } from "./store";
+import { ActiveCtx, SceneCtx, TOPIC_META, ZONE_TOPIC, type V3, type ZoneId } from "./store";
 
 type Rec = {
   mat: THREE.MeshStandardMaterial;
@@ -79,8 +79,7 @@ export function Zone({
     a.dim += (dimT - a.dim) * k;
     a.hl += (hlT - a.hl) * k;
     const t = st.clock.elapsedTime;
-    const pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
-    const glow = a.hl * (0.08 + 0.14 * pulse);
+    const glow = a.hl * 0.16;
 
     for (const r of recs.current) {
       r.mat.color.copy(r.color).lerp(DIM, a.dim * 0.72);
@@ -91,7 +90,7 @@ export function Zone({
       r.mat.emissiveIntensity = 1;
     }
     outline.color.copy(s.color);
-    outline.opacity = a.hl * (0.55 + 0.45 * pulse);
+    outline.opacity = a.hl * 0.9;
     fill.color.copy(s.color);
     fill.opacity = a.hl * 0.16;
   });
@@ -150,7 +149,12 @@ export function Zone({
       {ring}
       {label && labelPos && (hover || isActive) && (
         <Html position={labelPos} center zIndexRange={[30, 0]} style={{ pointerEvents: "none" }}>
-          <div className={`dc-label ${isActive ? "dc-label-active" : ""}`}>{label}</div>
+          <div className="dc-label">
+            <span className="dc-num" style={{ background: TOPIC_META[ZONE_TOPIC[id].topic].color }}>
+              {TOPIC_META[ZONE_TOPIC[id].topic].num}
+            </span>
+            {label}
+          </div>
         </Html>
       )}
     </group>

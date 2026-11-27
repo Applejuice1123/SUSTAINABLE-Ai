@@ -230,13 +230,13 @@ function RackRows({ rows, accent }: { rows: [number, 1 | -1][]; accent: string }
 function ComputeHall() {
   return (
     <group>
-      <Zone id="training" label="Training cluster · GPU racks" labelPos={[-6.1, 3.2, -3.65]} bounds={[-9.2, -5.4, -3.0, -1.9]}>
+      <Zone id="training" label="Training cluster" labelPos={[-6.1, 3.2, -3.65]} bounds={[-9.2, -5.4, -3.0, -1.9]}>
         <RackRows rows={TRAIN_ROWS} accent={COL.train} />
       </Zone>
-      <Zone id="inference" label="Inference cluster" labelPos={[-6.1, 3.2, 1.35]} bounds={[-9.2, -0.4, -3.0, 3.1]}>
+      <Zone id="inference" label="Inference cluster: answering prompts" labelPos={[-6.1, 3.2, 1.35]} bounds={[-9.2, -0.4, -3.0, 3.1]}>
         <RackRows rows={INFER_ROWS} accent={COL.infer} />
       </Zone>
-      <Zone id="network" label="Network & storage" labelPos={[-5.6, 2.9, 5.3]} bounds={[-9.2, 4.6, -1.0, 6.9]}>
+      <Zone id="network" label="Network and storage" labelPos={[-5.6, 2.9, 5.3]} bounds={[-9.2, 4.6, -1.0, 6.9]}>
         {RACK_X.slice(0, 6).map((x) => (
           <Rack key={x} x={x} z={NET_Z} face={1} accent={COL.net} />
         ))}
@@ -308,12 +308,12 @@ function Crah({ x }: { x: number }) {
 function Cooling() {
   return (
     <group>
-      <Zone id="crah" label="CRAH air handlers" labelPos={[-5.3, 3.2, -6.9]} bounds={[-9.3, -7.4, -1.2, -6.4]}>
+      <Zone id="crah" label="Air handlers" labelPos={[-5.3, 3.2, -6.9]} bounds={[-9.3, -7.4, -1.2, -6.4]}>
         {CRAH_X.map((x) => (
           <Crah key={x} x={x} />
         ))}
       </Zone>
-      <Zone id="pipes" label="Chilled-water loop" labelPos={[0.2, 3.9, -6.9]}>
+      <Zone id="pipes" label="Chilled water loop" labelPos={[0.2, 3.9, -6.9]}>
         <Pipe pts={SUPPLY} r={0.09} c="#2f80ed" rough={0.4} metal={0.2} />
         <Pipe pts={RETURN} r={0.09} c="#e5484d" rough={0.4} metal={0.2} />
         {CRAH_DROPS.map((d, i) => (
@@ -337,7 +337,7 @@ function Cooling() {
 /* ------------------------------ power room ------------------------------ */
 function PowerRoom() {
   return (
-    <Zone id="ups" label="Switchgear · UPS · batteries" labelPos={[1.2, 3.1, -3.0]} bounds={[-0.4, -7.4, 2.95, 1.55]}>
+    <Zone id="ups" label="Switchgear, backup power and batteries" labelPos={[1.2, 3.1, -3.0]} bounds={[-0.4, -7.4, 2.95, 1.55]}>
       <group position={[0, F, 0]}>
         {/* switchgear lineup */}
         {[0.0, 0.65, 1.3, 1.95].map((x) => (
@@ -398,7 +398,7 @@ function Pallet({ x, z }: { x: number; z: number }) {
 
 function Dock() {
   return (
-    <Zone id="dock" label="Retired hardware & e-waste" labelPos={[1.2, 2.4, 4.6]} bounds={[-0.4, 1.95, 2.95, 7.4]}>
+    <Zone id="dock" label="Retired hardware and e-waste" labelPos={[1.2, 2.4, 4.6]} bounds={[-0.4, 1.95, 2.95, 7.4]}>
       <Pallet x={0.6} z={3.1} />
       {[0, 1, 2].map((layer) =>
         [-0.28, 0.28].map((dx) => (
@@ -550,7 +550,7 @@ function Yard() {
         </group>
       </Zone>
 
-      <Zone id="substation" label="Grid substation & transformer" labelPos={[8.6, 3.2, 1.6]} bounds={[7.3, -1.0, 10.15, 3.2]}>
+      <Zone id="substation" label="Grid connection and transformer" labelPos={[8.6, 3.2, 1.6]} bounds={[7.3, -1.0, 10.15, 3.2]}>
         <Box p={[8.6, 0.08, 1.6]} s={[2.4, 0.12, 2.6]} c="#a8a297" />
         <Box p={[8.6, 0.76, 1.6]} s={[1.3, 1.2, 0.9]} c="#8b949e" r={0.04} metal={0.3} />
         {[-0.3, -0.15, 0, 0.15, 0.3].map((dz) => (

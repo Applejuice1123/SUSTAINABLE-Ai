@@ -9,17 +9,17 @@ import { getView, TOPIC_META, ZONE_TOPIC, type EnergySub, type TopicId, type Zon
 const Scene = dynamic(() => import("./Scene"), {
   ssr: false,
   loading: () => (
-    <div className="absolute inset-0 grid place-items-center text-sm text-stone-500">Building the data center…</div>
+    <div className="absolute inset-0 grid place-items-center text-[14px] text-[var(--ink-3)]">Building the model</div>
   ),
 });
 
 const ORDER: { id: TopicId; icon: LucideIcon; hint: string }[] = [
-  { id: "overview", icon: LayoutGrid, hint: "Whole facility" },
-  { id: "energy", icon: Cpu, hint: "Training & inference" },
+  { id: "overview", icon: LayoutGrid, hint: "The whole facility" },
+  { id: "energy", icon: Cpu, hint: "Training and prompts" },
   { id: "water", icon: Droplets, hint: "Cooling towers" },
-  { id: "cooling", icon: Fan, hint: "Air handlers & heat" },
-  { id: "power", icon: Zap, hint: "Grid to GPU" },
-  { id: "carbon", icon: Factory, hint: "Grid mix & backup" },
+  { id: "cooling", icon: Fan, hint: "Air handlers and heat" },
+  { id: "power", icon: Zap, hint: "Grid to chip" },
+  { id: "carbon", icon: Factory, hint: "Grid mix and backup" },
   { id: "hardware", icon: Recycle, hint: "Retired hardware" },
 ];
 
@@ -54,8 +54,8 @@ export default function Explorer() {
   const insets: Insets = useMemo(
     () =>
       mobile
-        ? { left: 0, right: 0, top: 120, bottom: Math.round(vh * 0.42) }
-        : { left: 230, right: 450, top: 70, bottom: 30 },
+        ? { left: 0, right: 0, top: 128, bottom: Math.round(vh * 0.44) }
+        : { left: 280, right: 464, top: 80, bottom: 48 },
     [mobile, vh],
   );
 
@@ -77,19 +77,17 @@ export default function Explorer() {
         <Scene topic={topic} view={view} color={color} insets={insets} resetKey={resetKey} onSelect={onSelect} onMiss={onMiss} />
       </div>
 
-      {/* title */}
-      <div className="pointer-events-none absolute left-4 top-4 md:left-6 md:top-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500">Sustainable AI</p>
-        <h1 className="text-xl font-semibold tracking-tight text-stone-800 md:text-2xl">Inside an AI data center</h1>
+      <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1 rounded-[12px] bg-[var(--page)]/85 px-4 py-3 backdrop-blur md:left-6 md:top-4">
+        <h1 className="text-[22px] font-medium leading-[1.2] text-[var(--ink-1)] md:text-[28px]">Inside an AI data center</h1>
+        <p className="hidden text-[14px] text-[var(--ink-2)] md:block">Where AI&rsquo;s electricity, water, carbon and e-waste go</p>
       </div>
 
-      {/* topic rail */}
       <nav
         aria-label="Topics"
         className={
           mobile
-            ? "absolute left-0 right-0 top-[68px] flex gap-2 overflow-x-auto px-4 pb-2"
-            : "absolute left-6 top-1/2 flex w-[196px] -translate-y-1/2 flex-col gap-1.5"
+            ? "absolute inset-x-0 top-[76px] flex gap-2 overflow-x-auto px-4 pb-2"
+            : "absolute left-8 top-1/2 flex w-[232px] -translate-y-1/2 flex-col gap-1 rounded-[16px] border border-[var(--line)] bg-[var(--card)]/90 p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)] backdrop-blur"
         }
       >
         {ORDER.map(({ id, icon: Icon, hint }) => {
@@ -100,49 +98,44 @@ export default function Explorer() {
               key={id}
               onClick={() => pick(id)}
               aria-pressed={on}
-              className={`group flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2 text-left backdrop-blur transition-all duration-200 ${
-                on
-                  ? "border-transparent bg-white shadow-lg shadow-stone-900/10"
-                  : "border-white/50 bg-white/45 hover:bg-white/75"
-              }`}
-              style={on ? { boxShadow: `0 0 0 2px ${m.color}, 0 10px 24px -10px rgba(0,0,0,.25)` } : undefined}
+              className={`dc-focus group flex shrink-0 items-center gap-3 rounded-[8px] text-left transition-[background-color,box-shadow] duration-150 active:scale-[0.98] ${
+                mobile ? "h-9 border border-[var(--line)] bg-[var(--card)] px-3" : "h-12 px-2"
+              } ${on ? "bg-[var(--raised)] shadow-[inset_0_0_0_1px_var(--line)]" : "hover:bg-[var(--raised)]/60"}`}
             >
-              <span
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors"
-                style={{ background: on ? m.color : `${m.color}22`, color: on ? "#fff" : m.color }}
-              >
-                <Icon size={17} strokeWidth={2.2} />
+              <Icon size={16} strokeWidth={1.5} className={`shrink-0 ${on ? "text-[var(--ink-1)]" : "text-[var(--ink-3)]"}`} />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className={`text-[14px] leading-[20px] ${on ? "font-medium text-[var(--ink-1)]" : "text-[var(--ink-2)]"}`}>{m.label}</span>
+                {!mobile && <span className="truncate text-[12px] leading-[16px] text-[var(--ink-3)]">{hint}</span>}
               </span>
-              <span className="leading-tight">
-                <span className="block text-[14px] font-semibold text-stone-800">{m.label}</span>
-                {!mobile && <span className="block text-[11.5px] text-stone-500">{hint}</span>}
-              </span>
+              {!mobile && (
+                <span className="dc-num" style={on ? { background: m.color } : undefined} data-off={!on || undefined}>
+                  {m.num}
+                </span>
+              )}
             </button>
           );
         })}
       </nav>
 
-      {/* info panel */}
       <aside
         className={
           mobile
-            ? "dc-panel absolute inset-x-0 bottom-0 max-h-[42dvh] overflow-y-auto rounded-t-2xl border-t border-white/60 bg-[#f7f5f1]/95 p-5 shadow-2xl backdrop-blur"
-            : "dc-panel absolute bottom-4 right-4 top-4 w-[420px] overflow-y-auto rounded-2xl border border-white/60 bg-[#f7f5f1]/92 p-6 shadow-2xl shadow-stone-900/15 backdrop-blur"
+            ? "dc-panel absolute inset-x-0 bottom-0 max-h-[44dvh] overflow-y-auto rounded-t-[16px] border-t border-[var(--line)] bg-[var(--page)] p-5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)]"
+            : "dc-panel absolute bottom-4 right-4 top-4 w-[432px] overflow-y-auto rounded-[16px] border border-[var(--line)] bg-[var(--page)] p-6 shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
         }
       >
-        <TopicPanel topic={topic} sub={sub} setSub={setSub} color={color} />
+        <TopicPanel topic={topic} sub={sub} setSub={setSub} />
       </aside>
 
-      {/* hint + reset */}
       {!mobile && (
-        <div className="absolute bottom-5 left-6 flex items-center gap-3 text-[12px] text-stone-500">
+        <div className="absolute bottom-6 left-8 flex items-center gap-3 text-[12px] text-[var(--ink-3)]">
           <button
             onClick={() => setResetKey((k) => k + 1)}
-            className="flex items-center gap-1.5 rounded-lg border border-white/50 bg-white/50 px-2.5 py-1.5 font-medium text-stone-600 backdrop-blur hover:bg-white/80"
+            className="dc-focus flex h-8 items-center gap-2 rounded-[8px] border border-[var(--line)] bg-[var(--card)] px-3 text-[13px] text-[var(--ink-2)] transition-colors duration-150 hover:text-[var(--ink-1)] active:scale-[0.98]"
           >
-            <RotateCcw size={13} /> Reset view
+            <RotateCcw size={14} strokeWidth={1.5} /> Reset view
           </button>
-          <span>Click any part · drag to rotate · scroll to zoom</span>
+          <span>Click any part, drag to rotate, scroll to zoom</span>
         </div>
       )}
     </div>

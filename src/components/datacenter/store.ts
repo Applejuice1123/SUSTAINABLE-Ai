@@ -51,10 +51,11 @@ export type View = {
 
 export const TOPIC_META: Record<
   TopicId,
-  { label: string; color: string; zones: ZoneId[] | null; focus: V3; zoom: number }
+  { label: string; num: string; color: string; zones: ZoneId[] | null; focus: V3; zoom: number }
 > = {
-  overview: { label: "Overview", color: "#64748b", zones: null, focus: [0, 0.6, 0], zoom: 1 },
+  overview: { num: "00", label: "Overview", color: "#64748b", zones: null, focus: [0, 0.6, 0], zoom: 1 },
   energy: {
+    num: "01",
     label: "Energy",
     color: "#f59e0b",
     zones: ["training", "inference", "network"],
@@ -62,6 +63,7 @@ export const TOPIC_META: Record<
     zoom: 1.55,
   },
   water: {
+    num: "02",
     label: "Water",
     color: "#2b8ce6",
     zones: ["towers", "chillers", "tank", "pipes"],
@@ -69,6 +71,7 @@ export const TOPIC_META: Record<
     zoom: 1.9,
   },
   cooling: {
+    num: "03",
     label: "Cooling",
     color: "#14b8a6",
     zones: ["crah", "aisles", "pipes"],
@@ -76,6 +79,7 @@ export const TOPIC_META: Record<
     zoom: 1.9,
   },
   power: {
+    num: "04",
     label: "Power",
     color: "#eab308",
     zones: ["substation", "ups", "busway"],
@@ -83,6 +87,7 @@ export const TOPIC_META: Record<
     zoom: 1.5,
   },
   carbon: {
+    num: "05",
     label: "Carbon",
     color: "#ef6b4a",
     zones: ["generators", "solar", "substation"],
@@ -90,6 +95,7 @@ export const TOPIC_META: Record<
     zoom: 2.0,
   },
   hardware: {
+    num: "06",
     label: "E-waste",
     color: "#a855f7",
     zones: ["dock"],
