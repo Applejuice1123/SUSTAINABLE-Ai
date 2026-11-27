@@ -15,7 +15,7 @@ const figures = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sustainable AI · Inside an AI data center",
+  title: "Athens-Clarke County: Impact of AI",
   description: "Explore an interactive 3D data center and see where AI's energy, water, carbon and e-waste come from.",
 };
 
@@ -34,9 +34,15 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${ui.variable} ${figures.variable} font-sans antialiased`}>
         <nav className="sticky top-0 z-50 flex h-14 w-full items-center justify-between border-b border-[var(--line)] bg-[var(--page)] px-4 sm:px-8">
-          <Link href="/" className="dc-focus text-[17px] font-medium text-[var(--ink-1)]">
-            AI Impact
-          </Link>
+          <div className="flex min-w-0 flex-col md:flex-row md:items-center md:gap-3">
+            <Link href="/" className="dc-focus truncate text-[15px] font-medium leading-[20px] text-[var(--ink-1)] md:text-[17px]">
+              Athens-Clarke County: Impact of AI
+            </Link>
+            <span className="hidden h-4 w-px bg-[var(--line-strong)] md:block" aria-hidden />
+            <span className="truncate text-[12px] leading-[16px] text-[var(--ink-3)] md:text-[13px]">
+              Built with the help of local models
+            </span>
+          </div>
           <div className="hidden items-center gap-6 text-[14px] sm:flex">
             {LINKS.map(([href, label]) => (
               <Link key={href} href={href} className="dc-focus text-[var(--ink-2)] transition-colors duration-150 hover:text-[var(--ink-1)]">

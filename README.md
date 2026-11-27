@@ -1,4 +1,4 @@
-# Sustainable AI: Inside an AI Data Center
+# Athens-Clarke County: Impact of AI
 
 An interactive, isometric 3D model of an AI data center that shows where AI's environmental footprint comes from.
 
