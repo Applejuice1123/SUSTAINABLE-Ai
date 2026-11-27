@@ -237,8 +237,8 @@ function Out({ v, l }: { v: string; l: string }) {
   );
 }
 
-const HOME_KWH = 10800;
-const GRID_KG = 0.37;
+const HOME_KWH = 10400;
+const GRID_KG = 0.36;
 
 function Calc({ title, children, note }: { title: string; children: React.ReactNode; note: string }) {
   return (
@@ -252,7 +252,7 @@ function Calc({ title, children, note }: { title: string; children: React.ReactN
 
 function EfficiencyCalc() {
   const [it, setIt] = useState(100);
-  const [ratio, setRatio] = useState(1.56);
+  const [ratio, setRatio] = useState(1.52);
   const total = it * ratio;
   const gwh = (total * 8760) / 1000;
   const homes = (gwh * 1e6) / HOME_KWH;
@@ -260,7 +260,7 @@ function EfficiencyCalc() {
   return (
     <Calc
       title="Try it: size a data center"
-      note="Assumes the computers run flat out all year, an average US home uses 10,800 kilowatt-hours a year, and the grid releases 0.37 kilograms of carbon dioxide per kilowatt-hour"
+      note="Assumes the computers run flat out all year, an average US home uses 10,400 kilowatt-hours a year, and the grid releases 0.36 kilograms of carbon dioxide per kilowatt-hour"
     >
       <div className="flex flex-col gap-3">
         <Slider label="Power the computers draw" value={it} display={`${it} megawatts`} min={5} max={1000} step={5} onChange={setIt} />
@@ -278,7 +278,7 @@ function EfficiencyCalc() {
 
 function PromptCalc() {
   const [exp, setExp] = useState(9.4); // 10^9.4 ≈ 2.5 billion prompts a day
-  const [wh, setWh] = useState(0.3);
+  const [wh, setWh] = useState(0.34);
   const prompts = Math.pow(10, exp);
   const mwhDay = (prompts * wh) / 1e6;
   const gwhYear = (mwhDay * 365) / 1000;
@@ -287,7 +287,7 @@ function PromptCalc() {
   return (
     <Calc
       title="Try it: a tiny cost, billions of times"
-      note="Short text replies use about 0.2 to 0.3 watt-hours. Long reasoning, images or video can use many times more."
+      note="Short text replies use about 0.24 to 0.34 watt-hours. Long reasoning, images or video can use many times more."
     >
       <div className="flex flex-col gap-3">
         <Slider label="Prompts per day" value={exp} display={fmtPrompts} min={6} max={10} step={0.05} onChange={setExp} />

@@ -13,7 +13,7 @@ Pick a topic (or click any part of the building) and the camera zooms to that pa
 | **Carbon** | Grid connection, diesel generators, on-site solar | Grid carbon intensity, location- vs. market-based accounting |
 | **E-waste** | Loading dock with retired hardware | Server lifetimes, e-waste volumes, embodied carbon |
 
-The original stats dashboard is still available at `/dashboard`, alongside `/calculator` and `/quickstart`.
+Two smaller pages sit alongside it: `/calculator` estimates the energy of a single prompt, and `/quickstart` shows how to run small task-specific models in Google Colab.
 
 ## Tech
 

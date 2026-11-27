@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 
 const LINKS = [
   ["/", "Data center"],
-  ["/dashboard", "Dashboard"],
   ["/calculator", "Calculator"],
   ["/quickstart", "Quickstart"],
 ] as const;

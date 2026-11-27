@@ -32,6 +32,39 @@ export type Content = {
 
 const SRC = {
   iea: { label: "International Energy Agency (2025), Energy and AI", url: "https://www.iea.org/reports/energy-and-ai" },
+  ieaKq: {
+    label: "International Energy Agency (2026), Key Questions on Energy and AI",
+    url: "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+  },
+  ieaWeo: { label: "International Energy Agency (November 2026), World Energy Outlook 2026" },
+  altman: { label: "Sam Altman (June 2025), The Gentle Singularity", url: "https://blog.samaltman.com/the-gentle-singularity" },
+  msr: { label: "Oviedo et al. (2026), energy use of frontier AI inference, Joule (Microsoft Research)" },
+  chatgptUsers: {
+    label: "TechCrunch (February 2026), ChatGPT reaches 900 million weekly active users",
+    url: "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users",
+  },
+  epochDc: {
+    label: "Epoch AI (November 2026), Frontier Data Centers",
+    url: "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+  },
+  lbnl25: {
+    label: "Lawrence Berkeley National Laboratory (2026), United States Data Center Energy Use, 2025 update",
+    url: "https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025",
+  },
+  llama4: {
+    label: "Meta, Llama 4 model card",
+    url: "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
+  },
+  racks: { label: "Lenovo Press (2026), GB300 NVL72 rack specifications; Dell'Oro Group (2026) on Vera Rubin racks" },
+  googleEnv26: { label: "Google (2026), Environmental Report" },
+  bigTech: {
+    label: "ESG Dive (July 2026) on Google's emissions; The Next Web (July 2026) on Microsoft's emissions",
+    url: "https://esgdive.com/news/googles-emissions-continue-to-climb-due-to-ai-buildout/824373",
+  },
+  dck: {
+    label: "Data Center Knowledge (September 2026), GPU lifespan in data centers",
+    url: "https://www.datacenterknowledge.com/data-center-chips/gpu-lifespan-in-data-centers-physical-vs-economic",
+  },
   patterson21: {
     label: "Patterson et al. (2021), Carbon Emissions and Large Neural Network Training",
     url: "https://arxiv.org/abs/2104.10350",
@@ -40,7 +73,7 @@ const SRC = {
     label: "Patterson et al. (2022), The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
     url: "https://arxiv.org/abs/2204.05149",
   },
-  li23: { label: "Li et al. (2023), Making AI Less “Thirsty”", url: "https://arxiv.org/abs/2304.03271" },
+  li23: { label: "Li et al. (2025), Making AI Less “Thirsty”, Communications of the ACM", url: "https://arxiv.org/abs/2304.03271" },
   google25: { label: "Google (August 2025), Measuring the environmental impact of AI inference for Gemini Apps" },
   googleEnv24: { label: "Google (2024), Environmental Report" },
   epoch: {
@@ -51,16 +84,22 @@ const SRC = {
     label: "Meta, Llama 3.1 model card",
     url: "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md",
   },
-  uptime: { label: "Uptime Institute (2024), Global Data Center Survey" },
+  uptime: {
+    label: "Uptime Institute (2026), Global Data Center Survey",
+    url: "https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers",
+  },
   lbnl: {
     label: "Lawrence Berkeley National Laboratory (2024), United States Data Center Energy Usage Report",
     url: "https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
   },
   eia: {
-    label: "US Energy Information Administration, carbon dioxide per kilowatt-hour",
-    url: "https://www.eia.gov/tools/faqs/faq.php?id=74&t=11",
+    label: "US Energy Information Administration (2025), State Electricity Profiles, 2024 data",
+    url: "https://www.eia.gov/electricity/state/unitedstates/",
   },
-  eiaHome: { label: "US Energy Information Administration, average household electricity use (about 10,800 kilowatt-hours a year)" },
+  eiaHome: {
+    label: "US Energy Information Administration (2025), average home used 865 kilowatt-hours a month in 2024 (about 10,400 a year)",
+    url: "https://www.eia.gov/todayinenergy/detail.php?id=65244",
+  },
   epa: { label: "US Environmental Protection Agency, typical passenger car emissions (about 4.6 tonnes of carbon dioxide a year)" },
   ewaste: { label: "Global E-waste Monitor (2024), ITU and UNITAR", url: "https://ewastemonitor.info/" },
   wang24: { label: "Wang et al. (2024), E-waste challenges of generative AI, Nature Computational Science" },
@@ -70,12 +109,12 @@ const SRC = {
 const FACILITY_SPLIT = (lead: number): Breakdown => ({
   title: "Where a typical data center's electricity goes",
   caption:
-    "Approximate split for an average facility, where for every 1 unit of electricity the computers use, another 0.56 units go to overhead",
+    "Approximate split for an average facility, where for every 1 unit of electricity the computers use, another 0.52 units go to overhead",
   parts: [
-    { label: "Computers: servers, graphics chips, storage, network", pct: 64 },
-    { label: "Cooling", pct: 27 },
+    { label: "Computers: servers, graphics chips, storage, network", pct: 66 },
+    { label: "Cooling", pct: 26 },
     { label: "Lost converting and backing up power", pct: 6 },
-    { label: "Lighting and everything else", pct: 3 },
+    { label: "Lighting and everything else", pct: 2 },
   ],
   lead,
 });
@@ -87,27 +126,27 @@ export const CONTENT: Record<string, Content> = {
     lede: "An AI data center turns electricity and water into computation, and turns almost all of that electricity back into heat. Pick a topic, or click any part of the building, to see what each piece costs the planet.",
     stats: [
       {
-        value: "415",
+        value: "485",
         unit: "terawatt-hours",
-        label: "Electricity used by all the world's data centers in 2024",
-        note: "About 1.5% of all electricity used worldwide, or as much as 38 million US homes use in a year",
+        label: "Electricity used by all the world's data centers in 2025",
+        note: "Up 17% in one year, and as much as about 47 million US homes use in a year",
       },
       {
-        value: "945",
+        value: "950",
         unit: "terawatt-hours",
         label: "Projected data center electricity use in 2030",
-        note: "More than double 2024, and slightly more than all of Japan uses today",
+        note: "Nearly double 2025, and about 3% of all the electricity the world will use",
       },
       {
-        value: "30%",
-        unit: "a year",
-        label: "Growth in electricity used by AI servers",
-        note: "Much faster than data centers overall",
+        value: "50%",
+        unit: "in one year",
+        label: "Growth in electricity used by AI-focused data centers in 2025",
+        note: "Data centers overall grew 17%",
       },
       {
-        value: "1.56",
+        value: "1.52",
         unit: "efficiency ratio",
-        label: "Total facility electricity divided by what the computers use, for an average data center",
+        label: "Total facility electricity divided by what the computers use, for an average data center (2026 survey)",
         note: "Called power usage effectiveness. 1.00 would mean zero overhead",
       },
     ],
@@ -119,7 +158,7 @@ export const CONTENT: Record<string, Content> = {
     ],
     units: true,
     breakdown: FACILITY_SPLIT(1),
-    sources: [SRC.iea, SRC.uptime, SRC.eiaHome],
+    sources: [SRC.ieaKq, SRC.iea, SRC.uptime, SRC.eiaHome],
   },
 
   training: {
@@ -131,12 +170,18 @@ export const CONTENT: Record<string, Content> = {
         value: "1,287",
         unit: "megawatt-hours",
         label: "Electricity used to train GPT-3 (2020)",
-        note: "About what 120 US homes use in a year",
+        note: "About what 124 US homes use in a year",
+      },
+      {
+        value: "7.38 million",
+        unit: "GPU-hours",
+        label: "Chip time used to pre-train Meta's Llama 4 models (2025)",
+        note: "One chip running nonstop for about 840 years. At 700 watts each, about 5.2 gigawatt-hours before cooling",
       },
       {
         value: "39.3 million",
         unit: "GPU-hours",
-        label: "Chip time used to train Meta's Llama 3.1 models",
+        label: "Chip time used to train Meta's Llama 3.1 models (2024)",
         note: "One chip running nonstop for about 4,500 years. At 700 watts each, that's about 27 gigawatt-hours before cooling",
       },
       {
@@ -146,10 +191,10 @@ export const CONTENT: Record<string, Content> = {
         note: "About the same as a small microwave. Each server holds 8, and a cluster holds thousands",
       },
       {
-        value: "120",
+        value: "135",
         unit: "kilowatts",
-        label: "Power draw of one top-end AI server rack (NVIDIA GB200 NVL72)",
-        note: "A typical office server rack draws 5 to 10 kilowatts",
+        label: "Power draw of one top-end AI server rack today (NVIDIA GB300 NVL72)",
+        note: "Next-generation Vera Rubin racks are expected to exceed 200 kilowatts. A typical office server rack draws 5 to 10",
       },
     ],
     body: [
@@ -177,7 +222,7 @@ export const CONTENT: Record<string, Content> = {
       "Adapt existing models instead of training new ones from scratch",
       "Publish the energy and emissions of every training run",
     ],
-    sources: [SRC.patterson21, SRC.llama, SRC.nvidia, SRC.patterson22, SRC.eiaHome],
+    sources: [SRC.patterson21, SRC.llama4, SRC.llama, SRC.nvidia, SRC.racks, SRC.patterson22, SRC.eiaHome],
   },
 
   inference: {
@@ -192,22 +237,22 @@ export const CONTENT: Record<string, Content> = {
         note: "Google compares it to watching TV for under 9 seconds",
       },
       {
-        value: "0.3",
+        value: "0.34",
         unit: "watt-hours",
-        label: "Estimated energy for a typical ChatGPT (GPT-4o) prompt",
-        note: "Estimate by the research group Epoch AI",
+        label: "Average energy for a ChatGPT query, according to OpenAI",
+        note: "Google's figure is a median and OpenAI's an average, so they aren't directly comparable",
       },
       {
-        value: "2.5 billion",
-        unit: "prompts a day",
-        label: "Reported daily prompts sent to ChatGPT in 2025",
-        note: "At 0.3 watt-hours each, about 750 megawatt-hours a day, or roughly 25,000 US homes' yearly use over a year",
+        value: "0.31",
+        unit: "watt-hours",
+        label: "Median energy per query for large, well-optimized AI models (Microsoft Research, 2026)",
+        note: "Long reasoning and multi-step agent tasks can use more than 10 times as much",
       },
       {
-        value: "60%",
-        unit: "of the energy",
-        label: "Share of Google's machine learning energy spent answering prompts, 2019 to 2021",
-        note: "The other 40% went to training",
+        value: "900 million",
+        unit: "people a week",
+        label: "Weekly ChatGPT users (February 2026)",
+        note: "OpenAI last reported about 2.5 billion prompts a day. At 0.34 watt-hours each, a year of that is the electricity of about 30,000 US homes",
       },
     ],
     body: [
@@ -227,7 +272,7 @@ export const CONTENT: Record<string, Content> = {
       "Reuse answers to repeated questions; keep prompts and answers concise",
       "Newer chips produce more output for the same energy",
     ],
-    sources: [SRC.google25, SRC.epoch, SRC.patterson22],
+    sources: [SRC.google25, SRC.altman, SRC.msr, SRC.chatgptUsers, SRC.eiaHome],
   },
 
   water: {
@@ -248,16 +293,16 @@ export const CONTENT: Record<string, Content> = {
         note: "About five drops",
       },
       {
-        value: "23 billion",
+        value: "41 billion",
         unit: "liters",
-        label: "Water consumed by Google's data centers in 2023",
-        note: "6.1 billion US gallons, or about 9,200 Olympic pools",
+        label: "Water consumed by Google in 2025, mostly by its data centers",
+        note: "10.9 billion US gallons, up 34% in one year, or about 16,500 Olympic pools",
       },
       {
         value: "64 billion",
         unit: "liters",
         label: "Water used directly by all US data centers in 2023",
-        note: "17 billion US gallons",
+        note: "17 billion US gallons. This is still the latest national figure",
       },
     ],
     body: [
@@ -276,7 +321,7 @@ export const CONTENT: Record<string, Content> = {
       "Cool chips directly with liquid, which runs warmer and needs less chilling",
       "Build in cool climates and avoid regions short on water",
     ],
-    sources: [SRC.li23, SRC.google25, SRC.googleEnv24, SRC.lbnl],
+    sources: [SRC.li23, SRC.google25, SRC.googleEnv26, SRC.lbnl],
   },
 
   cooling: {
@@ -291,28 +336,28 @@ export const CONTENT: Record<string, Content> = {
         note: "Computing is effectively a very expensive space heater",
       },
       {
-        value: "1.56",
+        value: "1.52",
         unit: "efficiency ratio",
-        label: "Total facility electricity divided by what the computers use, for an average data center (2024)",
-        note: "About 36% of the electricity goes to overhead, mostly cooling",
+        label: "Total facility electricity divided by what the computers use, for an average data center (2026)",
+        note: "About 34% of the electricity goes to overhead, mostly cooling",
       },
       {
-        value: "1.10",
+        value: "1.09",
         unit: "efficiency ratio",
-        label: "The same ratio across Google's data centers (2023)",
-        note: "About 9% overhead, among the best in the industry",
+        label: "The same ratio across Google's data centers (2025)",
+        note: "About 8% overhead, among the best in the industry",
       },
       {
         value: "30 to 40",
         unit: "kilowatts",
         label: "Rough limit for cooling one server rack with air",
-        note: "The newest AI racks draw about 120 kilowatts, so they need liquid cooling",
+        note: "Today's top AI racks draw about 135 kilowatts, so they need liquid cooling",
       },
     ],
     body: [
       {
         h: "The efficiency ratio",
-        p: "The industry calls it power usage effectiveness: total facility electricity divided by the electricity the computers use. At 1.56, every 1 kilowatt-hour of computing needs another 0.56 for cooling and other overhead. At 1.10, it's only 0.10.",
+        p: "The industry calls it power usage effectiveness: total facility electricity divided by the electricity the computers use. At 1.52, every 1 kilowatt-hour of computing needs another 0.52 for cooling and other overhead. At 1.09, it's only 0.09.",
       },
       {
         h: "Why AI is forcing liquid cooling",
@@ -326,7 +371,7 @@ export const CONTENT: Record<string, Content> = {
       "Cool with outside air when the climate allows",
       "Reuse the waste heat to warm nearby buildings",
     ],
-    sources: [SRC.uptime, SRC.googleEnv24, SRC.nvidia],
+    sources: [SRC.uptime, SRC.googleEnv26, SRC.racks],
   },
 
   power: {
@@ -335,16 +380,22 @@ export const CONTENT: Record<string, Content> = {
     lede: "Electricity arrives at high voltage and is stepped down by the transformer. It then passes through switchgear and an uninterruptible power supply, a bank of batteries that keeps servers running if the grid drops. The yellow overhead busways carry it to every rack. Each conversion wastes a little as heat.",
     stats: [
       {
-        value: "415",
+        value: "485",
         unit: "terawatt-hours",
-        label: "Electricity used by all the world's data centers in 2024",
-        note: "About 1.5% of all electricity used worldwide",
+        label: "Electricity used by all the world's data centers in 2025",
+        note: "Up 17% from 2024",
       },
       {
-        value: "945",
+        value: "950",
         unit: "terawatt-hours",
         label: "Projected for 2030",
-        note: "Slightly more than all of Japan uses today",
+        note: "About 3% of all the electricity the world will use",
+      },
+      {
+        value: "11.8%",
+        unit: "of US electricity",
+        label: "Projected share used by US data centers in 2030",
+        note: "Up from 4.4% in 2023. Scenarios range from 9.5% to 15.3%",
       },
       {
         value: "94 to 97%",
@@ -355,8 +406,8 @@ export const CONTENT: Record<string, Content> = {
       {
         value: "1",
         unit: "gigawatt",
-        label: "Power draw of the largest planned AI campuses",
-        note: "About the output of one nuclear reactor",
+        label: "Estimated computing power already running at the largest AI campus (Amazon and Anthropic, New Carlisle, Indiana)",
+        note: "About the output of one nuclear reactor. Planned campuses reach over 2 gigawatts",
       },
     ],
     body: [
@@ -372,7 +423,7 @@ export const CONTENT: Record<string, Content> = {
       "Workloads that can ease off when the grid is under strain",
       "Pair every new data center with new clean power",
     ],
-    sources: [SRC.iea, SRC.eiaHome],
+    sources: [SRC.ieaKq, SRC.lbnl25, SRC.lbnl, SRC.epochDc, SRC.eiaHome],
   },
 
   carbon: {
@@ -387,15 +438,15 @@ export const CONTENT: Record<string, Content> = {
         note: "About as much as 120 cars driven for a year",
       },
       {
-        value: "11,390",
+        value: "1,999",
         unit: "tonnes of carbon dioxide",
-        label: "Emitted to train Meta's Llama 3.1 models, based on the local grid",
-        note: "Meta reports zero after counting the renewable energy it bought",
+        label: "Emitted to pre-train Meta's Llama 4 models (2025), based on the local grid",
+        note: "About 435 cars for a year. Meta reports zero after counting the renewable energy it bought",
       },
       {
-        value: "0.37",
+        value: "0.36",
         unit: "kilograms of carbon dioxide",
-        label: "Released per kilowatt-hour on the average US grid (2023)",
+        label: "Released per kilowatt-hour on the average US grid (2024)",
         note: "Much lower in regions powered by hydro or nuclear",
       },
       {
@@ -411,6 +462,10 @@ export const CONTENT: Record<string, Content> = {
         p: "One method uses the actual mix of power plants on the local grid. The other subtracts renewable energy the company has bought elsewhere. Both are legitimate, but they can give very different numbers for the same data center, so it's worth checking which one a company reports.",
       },
       {
+        h: "Big tech's emissions are rising",
+        p: "Google's emissions rose 18% in 2025 and Microsoft's 25% in its 2025 fiscal year, both driven largely by building and powering data centers. The International Energy Agency expects data center carbon dioxide emissions to rise about 70% by 2030.",
+      },
+      {
         h: "Backup diesel and on-site solar",
         p: "The generators only run during outages and regular tests, but they pollute the local air. On-site solar is visible and symbolic, yet it covers only a tiny share of a large facility's demand. Most clean power is bought through contracts with wind and solar farms elsewhere.",
       },
@@ -421,7 +476,7 @@ export const CONTENT: Record<string, Content> = {
       "Batteries or cleaner fuels for backup power",
       "Count the emissions from making chips and buildings",
     ],
-    sources: [SRC.patterson21, SRC.llama, SRC.eia, SRC.google25, SRC.epa],
+    sources: [SRC.patterson21, SRC.llama4, SRC.eia, SRC.google25, SRC.bigTech, SRC.ieaWeo, SRC.epa],
   },
 
   hardware: {
@@ -448,10 +503,10 @@ export const CONTENT: Record<string, Content> = {
         note: "Projection by Wang and colleagues",
       },
       {
-        value: "3 to 5",
+        value: "2 to 4",
         unit: "years",
-        label: "Typical life of a server before it's replaced",
-        note: "Often shorter for AI chips",
+        label: "Typical working life of an AI chip before it's replaced",
+        note: "They physically last 5 years or more, but faster new chips make them uneconomic sooner",
       },
     ],
     body: [
@@ -470,7 +525,7 @@ export const CONTENT: Record<string, Content> = {
       "Design servers to be repaired and upgraded",
       "Certified recycling that recovers the materials",
     ],
-    sources: [SRC.ewaste, SRC.wang24],
+    sources: [SRC.ewaste, SRC.wang24, SRC.dck],
   },
 };
 
@@ -478,6 +533,6 @@ export const CONTENT: Record<string, Content> = {
 export const UNIT_LADDER = [
   { unit: "1 kilowatt-hour", is: "A microwave running for about an hour" },
   { unit: "1 megawatt-hour", is: "1,000 kilowatt-hours, about one US home for a month" },
-  { unit: "1 gigawatt-hour", is: "1,000 megawatt-hours, about 90 US homes for a year" },
-  { unit: "1 terawatt-hour", is: "1,000 gigawatt-hours, about 90,000 US homes for a year" },
+  { unit: "1 gigawatt-hour", is: "1,000 megawatt-hours, about 96 US homes for a year" },
+  { unit: "1 terawatt-hour", is: "1,000 gigawatt-hours, about 96,000 US homes for a year" },
 ];
